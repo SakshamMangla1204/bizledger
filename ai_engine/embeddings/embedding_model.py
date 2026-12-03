@@ -1,13 +1,13 @@
-from langchain_ollama import OllamaEmbedding 
+from langchain_ollama import OllamaEmbeddings
 
-def genrate_embeddings(chunks):
-    embedding_model=OllamaEmbedding (
-        model= "nomic-embed-text"
+
+def generate_embeddings(chunks):
+    embedding_model = OllamaEmbeddings(
+        model="nomic-embed-text",
     )
 
-    embeddings=embedding_model.embed_documents(
-        [chunk.page_content for chunks in chunks ]
-
+    embeddings = embedding_model.embed_documents(
+        [chunk.page_content for chunk in chunks]
     )
 
     return embeddings
